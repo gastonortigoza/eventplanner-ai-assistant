@@ -1,0 +1,27 @@
+{
+    "name": "eventplanner-ai-assistant",
+    "version": "1.0.0",
+    "description": "AI-powered conversational assistant for Event Planner system using n8n, ChatGPT/Anthropic, and WhatsApp Business API",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gastonortigoza/eventplanner-ai-assistant.git"
+    },
+    "keywords": [
+        "event-planner",
+        "ai",
+        "chatbot",
+        "whatsapp",
+        "n8n",
+        "openai",
+        "anthropic"
+    ],
+    "author": "",
+    "license": "MIT",
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
