@@ -1,0 +1,89 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6898ac75-0f28-4136-b4ff-dfb78425fc01",
+      "name": "Webhook",
+      "webhookId": "9bd388e6-a4dd-4d64-83a3-0fc17bbc7d72",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{$json[\"query\"][\"hub.challenge\"]}}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/plain; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "359e00d3-d750-428b-bda3-e41b9d4b66ca",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "options": {
+          "responseData": "OK"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        160
+      ],
+      "id": "51bed9e5-31ec-4c9c-ba9e-1f503315041f",
+      "name": "Webhook1",
+      "webhookId": "0c68a8a0-dd79-431d-ace8-76baa790f086"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3449e3a2-aa7f-4388-9fd1-0af03f1d4069",
+  "meta": {
+    "instanceId": "354785bdfd85de0f8c74406bcfe7a2e5147bd3161d20057d8acd052673536f0e"
+  },
+  "id": "6a709k82Yadv7zHK",
+  "tags": []
+}
